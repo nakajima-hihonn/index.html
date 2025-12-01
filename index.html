@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【中島　拓空】 | ポートフォリオ</title>
+    <style>
+        /*
+        ------------------------------------------
+        CSS: シンプルでモダンなデザイン
+        ------------------------------------------
+        */
+        :root {
+            --primary-color: #007bff; /* 青系 */
+            --text-color: #333;
+            --light-bg: #f8f9fa; /* 非常に明るいグレー */
+            --white: #fff;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--light-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ヒーローセクション */
+        #hero {
+            background-color: var(--light-bg);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        #hero h1 {
+            font-size: 3em;
+            margin-bottom: 0.2em;
+            color: #2c3e50;
+        }
+
+        #hero p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 2em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* セクション共通 */
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            color: #2c3e50;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* 自己紹介 */
+        #about-me .content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .profile-image {
+            flex-shrink: 0;
+            width: 250px;
+            height: 250px;
+            background-color: #ddd; /* Placeholder */
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--white);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-text {
+            flex-grow: 1;
+        }
+
+        .profile-text h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .gakuchika-section {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        /* ポートフォリオ（作品） */
+        #portfolio {
+            background-color: var(--light-bg);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-thumbnail {
+            height: 200px;
+            background-color: #ccc; /* Placeholder */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #555;
+            font-size: 1.5em;
+        }
+
+        .project-info {
+            padding: 15px;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .project-info p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* スキル */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill-item {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* コンタクト */
+        #contact {
+            text-align: center;
+        }
+
+        #contact p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* フッター */
+        footer {
+            background-color: #343a40;
+            color: var(--white);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="#hero">【あなたの名前】</a>
+            </div>
+            <nav>
+                <a href="#about-me">自己紹介</a>
+                <a href="#portfolio">ポートフォリオ</a>
+                <a href="#skills">スキル</a>
+                <a href="#contact">コンタクト</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>【中島　拓空】</h1>
+                <p>日本大学 理工学部学部 1年生 | 課題解決力と分析力を武器にするデザイナー・開発者</p>
+                <a href="#portfolio" class="cta-button">作品を見る</a>
+            </div>
+        </section>
+
+        <section id="about-me">
+            <div class="container">
+                <h2>自己紹介 / 強み</h2>
+                <div class="content">
+                    <div class="profile-image">
+                        <img src="https://via.placeholder.com/250" alt="プロフィール画像">
+                    </div>
+                    <div class="profile-text">
+                        <h3>目標達成に向け、本質的な課題を分析・実行する力があります。</h3>
+                        <p>
+                            日本大学の【理工学部学部】で、主に【情報工学】について研究しています。学習の傍ら、Webデザイン、UI/UX設計、フロントエンド開発などの分野を独学で習得してきました。
+                        </p>
+                        
+                        <div class="gakuchika-section">
+                            <h4>💪 学生時代に最も注力したこと（合唱部 全国大会入賞）</h4>
+                            <p>
+                                私が学生時代に最も力を入れたことは、**合唱部で全国大会入賞という目標を達成した経験**です。当時の合唱部は関東大会で敗退が続いており、目標達成のためには**個々の部員の技術の底上げ**が必要でした。私はこの課題に対し、従来の全体練習だけでは限界があると考え、**少人数グループ制による課題克服アプローチ**を提案・実行しました。これにより、全体練習では見過ごされがちな**個人の弱点**を部員自身がより鮮明に把握し、効率的に基礎能力を養うことができました。結果、3年次には**全国大会で6位に入賞**という成果を上げることができました。この経験を通じ、私は**課題をミクロな単位まで掘り下げて分析し、具体的な改善策を実行する力**を身につけました。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <h2>ポートフォリオ（作品）</h2>
+                <div class="project-grid">
+                    
+                    <a href="#" class="project-card">
+                        <div class="project-thumbnail">
+                            Project A
+                        </div>
+                        <div class="project-info">
+                            <h3>企業向けコーポレートサイト</h3>
+                            <p>HTML/CSS/JavaScriptを使用。ターゲット層に合わせた清潔感のあるUIを設計・実装しました。</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="project-card">
+                        <div class="project-thumbnail">
+                            Project B
+                        </div>
+                        <div class="project-info">
+                            <h3>モバイルアプリのUI/UX改善提案</h3>
+                            <p>Figmaを用いて既存アプリの課題点を分析し、ユーザー体験を向上させるためのプロトタイプを作成しました。</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="project-card">
+                        <div class="project-thumbnail">
+                            Project C
+                        </div>
+                        <div class="project-info">
+                            <h3>個人ブログサイト開発</h3>
+                            <p>ReactとNext.jsを使用し、パフォーマンスとSEOを意識したモダンなウェブサイトをゼロから構築しました。</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>スキル</h2>
+                <div class="skills-list">
+                    <div class="skill-item">HTML/CSS (Sass)</div>
+                    <div class="skill-item">JavaScript</div>
+                    <div class="skill-item">React / Vue.js</div>
+                    <div class="skill-item">Figma / Adobe XD (UI/UXデザイン)</div>
+                    <div class="skill-item">Photoshop / Illustrator</div>
+                    <div class="skill-item">Webマーケティング</div>
+                    <div class="skill-item">課題分析・実行力</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>コンタクト</h2>
+                <p>ご質問や案件のご相談など、お気軽にご連絡ください。</p>
+                <div class="contact-info">
+                    <a href="mailto:your.email@example.com">Email: your.email@example.com</a>
+                    <a href="https://twitter.com/yourhandle">Twitter/X: @yourhandle</a>
+                    <a href="https://github.com/yourusername">GitHub: yourusername</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 【中島　拓空】 Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
